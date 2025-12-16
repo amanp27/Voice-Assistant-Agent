@@ -1,0 +1,9 @@
+livekit-agents
+livekit-plugins-openai
+livekit-plugins-silero  # Silero is used for Voice Activity Detection
+python-dotenv
+livekit-api  #----
+flask[async] #   |
+flask        #   |---> These dependencies are used for handling and authorization and issuing token to our FrontEnd
+flask-cors   #   |
+uvicorn      #----
