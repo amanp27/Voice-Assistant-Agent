@@ -1,0 +1,12 @@
+{
+  "session_id": "20260105_113011",
+  "start_time": "2026-01-05T11:30:11.898454",
+  "end_time": "2026-01-05T11:37:43.982323",
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hello! I'm your AI voice assistant powered by Google. I'm here to help you with any questions or conversations you'd like to have. How can I assist you today?",
+      "type": "welcome"
+    }
+  ]
+}
