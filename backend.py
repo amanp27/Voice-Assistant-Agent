@@ -17,30 +17,41 @@ class SpeechToText:
     def transcribe(self, audio_data: bytes) -> str:
         """Convert audio bytes to text using Google Cloud Speech-to-Text"""
         try:
-            audio = speech.RecognitionAudio(content=audio_data)
+            # Skip WAV header (44 bytes) to get raw PCM data
+            if len(audio_data) > 44 and audio_data[:4] == b'RIFF':
+                pcm_data = audio_data[44:]  # Remove WAV header
+            else:
+                pcm_data = audio_data
+            
+            # Minimum audio length check (at least 0.5 seconds)
+            min_bytes = config.SAMPLE_RATE * 2 * 0.5  # 16000 * 2 bytes * 0.5 sec = 16000 bytes
+            if len(pcm_data) < min_bytes:
+                print(f"Audio too short: {len(pcm_data)} bytes, need at least {min_bytes}")
+                return ""
+            
+            audio = speech.RecognitionAudio(content=pcm_data)
             config_stt = speech.RecognitionConfig(
                 encoding=speech.RecognitionConfig.AudioEncoding.LINEAR16,
                 sample_rate_hertz=config.SAMPLE_RATE,
                 language_code=config.STT_LANGUAGE,
-                model=config.STT_MODEL,
-                enable_automatic_punctuation=True
+                enable_automatic_punctuation=True,
+                use_enhanced=True,  # Better accuracy
+                model="latest_short"  # Optimized for short audio
             )
             
-            print(f"Transcribing audio: {len(audio_data)} bytes")
+            print(f"Transcribing: {len(pcm_data)} bytes")
             response = self.client.recognize(config=config_stt, audio=audio)
             
             if response.results:
                 transcript = response.results[0].alternatives[0].transcript
-                print(f"Transcription result: {transcript}")
+                print(f"Result: {transcript}")
                 return transcript
             
-            print("No transcription results")
+            print("No speech detected")
             return ""
             
         except Exception as e:
             print(f"STT Error: {e}")
-            import traceback
-            traceback.print_exc()
             return ""
 
 class LLMProcessor:
@@ -50,10 +61,11 @@ class LLMProcessor:
             model_name=config.GEMINI_MODEL,
             generation_config={
                 "temperature": 0.7,
-                "top_p": 1,
-                "top_k": 1,
-                "max_output_tokens": 2048,
-            }
+                "top_p": 0.9,
+                "top_k": 40,
+                "max_output_tokens": 100,  # Short responses only
+            },
+            system_instruction=prompts.SYSTEM_PROMPT
         )
         self.chat = None
         
@@ -67,7 +79,6 @@ class LLMProcessor:
             if not self.chat:
                 self.start_conversation()
             
-            # Send message directly without extra formatting
             response = self.chat.send_message(user_input)
             return response.text
             
@@ -92,7 +103,9 @@ class TextToSpeech:
             )
             
             audio_config = texttospeech.AudioConfig(
-                audio_encoding=texttospeech.AudioEncoding.MP3
+                audio_encoding=texttospeech.AudioEncoding.MP3,
+                speaking_rate=config.TTS_SPEAKING_RATE,
+                pitch=config.TTS_PITCH
             )
             
             response = self.client.synthesize_speech(

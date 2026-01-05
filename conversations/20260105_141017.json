@@ -1,0 +1,32 @@
+{
+  "session_id": "20260105_141017",
+  "start_time": "2026-01-05T14:10:17.093585",
+  "end_time": "2026-01-05T14:11:10.649385",
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hello! I'm your AI voice assistant powered by Google. I'm here to help you with any questions or conversations you'd like to have. How can I assist you today?",
+      "type": "welcome"
+    },
+    {
+      "role": "user",
+      "content": "Hello, how are you?",
+      "type": null
+    },
+    {
+      "role": "assistant",
+      "content": "Hi there! I'm doing well, thanks for asking. How can I help you today?",
+      "type": null
+    },
+    {
+      "role": "user",
+      "content": "Can you repeat what? I am.",
+      "type": null
+    },
+    {
+      "role": "assistant",
+      "content": "Sorry, I didn",
+      "type": null
+    }
+  ]
+}

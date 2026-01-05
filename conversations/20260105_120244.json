@@ -1,0 +1,42 @@
+{
+  "session_id": "20260105_120244",
+  "start_time": "2026-01-05T12:02:44.586262",
+  "end_time": "2026-01-05T12:10:52.534218",
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Hello! I'm your AI voice assistant powered by Google. I'm here to help you with any questions or conversations you'd like to have. How can I assist you today?",
+      "type": "welcome"
+    },
+    {
+      "role": "user",
+      "content": "And how?",
+      "type": null
+    },
+    {
+      "role": "assistant",
+      "content": "To give you a helpful answer, I need a little more context!\n\nWhat are we talking about? What is \"it\" that you're asking \"how\" to do, achieve, understand, or operate?\n\nOnce I know what you're referring to, I can provide specific steps, explanations, or advice.",
+      "type": null
+    },
+    {
+      "role": "user",
+      "content": "actually, I said that my name is",
+      "type": null
+    },
+    {
+      "role": "assistant",
+      "content": "Ah, I see! My apologies for the misunderstanding.\n\nI interpreted \"And how?\" as a follow-up question asking for a method or process, as in \"How do I do X?\"\n\nWere you introducing your name and then perhaps asking \"And how are you?\" or \"And how about you?\" to me?\n\nIf so, it's nice to meet you! As an AI, I don't have a name or personal feelings, but I'm functioning perfectly and ready to assist you.\n\nPlease feel free to tell me your name, and then let me know what you'd like to talk about or what you need help with!",
+      "type": null
+    },
+    {
+      "role": "user",
+      "content": "Okay, stop.",
+      "type": null
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, I've stopped the previous line of conversation.\n\nWhat would you like to do or discuss now? I'm ready for your next instruction or question.",
+      "type": null
+    }
+  ]
+}

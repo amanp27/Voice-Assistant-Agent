@@ -17,12 +17,14 @@ STT_LANGUAGE = "en-US"
 STT_MODEL = "default"
 
 # Google Gemini Settings
-GEMINI_MODEL = "models/gemini-1.5-flash-latest"
+GEMINI_MODEL = "models/gemini-2.5-flash"
 
 # Google TTS Settings
 TTS_LANGUAGE = "en-US"
 TTS_VOICE_NAME = "en-US-Neural2-F"  # Female voice
-# Other options: en-US-Neural2-A, en-US-Neural2-C (Male), en-US-Neural2-D, en-US-Neural2-E, en-US-Neural2-F (Female)
+TTS_SPEAKING_RATE = 1.15  # Faster, more natural (default is 1.0)
+TTS_PITCH = 0.0  # Neutral pitch
+# Best human-like voices: en-US-Neural2-F (Female), en-US-Neural2-J (Male)
 
 # Session Settings
 CONVERSATION_DIR = "conversations"
